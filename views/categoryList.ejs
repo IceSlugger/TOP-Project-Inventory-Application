@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gear & Stage Inventory</title>
+  <link rel="stylesheet" href="/style.css">
+  <!-- Google Font for sleek typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Studio Header -->
+  <header class="studio-nav">
+    <div class="nav-container">
+      <div class="brand">
+        <span class="icon">🎸</span>
+        <div class="logo-text">
+          <h1>GEAR<span>VAULT</span></h1>
+          <p class="tagline">Audio & Instrument Inventory</p>
+        </div>
+      </div>
+      <a href="/category/new" class="btn-primary">+ Add New Category</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="dashboard">
+    
+    <div class="section-title-bar">
+      <div>
+        <h2>Equipment Categories</h2>
+        <p class="subtext">Manage inventory for studio gear, instruments, and amplification</p>
+      </div>
+      <span class="badge"><%= categories.length %> Active Categories</span>
+    </div>
+
+    <!-- Category Grid -->
+    <div class="gear-grid">
+      <% categories.forEach(category => { %>
+        <div class="gear-card">
+          <div class="card-header">
+            <!-- Dynamic Icon based on Category Name -->
+            <span class="category-icon">
+              <% if (category.name.toLowerCase().includes('guitar')) { %>🎸<% } 
+                 else if (category.name.toLowerCase().includes('amp')) { %>🔊<% } 
+                 else if (category.name.toLowerCase().includes('guqin') || category.name.toLowerCase().includes('zither')) { %>🪕<% } 
+                 else { %>🎛️<% } %>
+            </span>
+            <span class="stock-indicator">In Studio</span>
+          </div>
+
+          <div class="card-body">
+            <h3>
+              <a href="/category/<%= category.id %>"><%= category.name %></a>
+            </h3>
+            <p><%= category.description || "No category notes added." %></p>
+          </div>
+          
+          <div class="card-footer">
+            <a href="/category/<%= category.id %>" class="btn-browse">Browse Gear →</a>
+            <form action="/category/<%= category.id %>/delete" method="POST" style="margin:0;">
+              <button type="submit" class="btn-delete" onclick="return confirm('Delete this gear category?')">Delete</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+
+  </main>
+
+</body>
+</html>

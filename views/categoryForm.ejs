@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Add New Category</h1>
+  <a href="/">← Back to Categories</a>
+  <hr>
+
+  <!-- Display Validation Errors -->
+  <% if (locals.errors && errors.length > 0) { %>
+    <ul style="color: red;">
+      <% errors.forEach(error => { %>
+        <li><%= error.msg %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <form action="/category/new" method="POST">
+    <div>
+      <label for="name">Category Name:</label><br>
+      <input 
+        type="text" 
+        id="name" 
+        name="name" 
+        value="<%= locals.category ? category.name : '' %>" 
+        required
+      >
+    </div>
+
+    <div>
+      <label for="description">Description:</label><br>
+      <textarea id="description" name="description"><%= locals.category ? category.description : '' %></textarea>
+    </div>
+
+    <br>
+    <button type="submit">Save Category</button>
+  </form>
+</body>
+</html>

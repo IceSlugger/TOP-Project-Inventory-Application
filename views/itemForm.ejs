@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Add New Item</h1>
+  <a href="/">← Back to Categories</a>
+  <hr>
+
+  <!-- Display Validation Errors -->
+  <% if (locals.errors && errors.length > 0) { %>
+    <ul style="color: red;">
+      <% errors.forEach(error => { %>
+        <li><%= error.msg %></li>
+      <% }) %>
+    </ul>
+  <% } %>
+
+  <form action="/item/new" method="POST">
+    <div>
+      <label for="name">Item Name:</label><br>
+      <input 
+        type="text" 
+        id="name" 
+        name="name" 
+        value="<%= locals.item ? item.name : '' %>" 
+        required
+      >
+    </div>
+
+    <div>
+      <label for="description">Description:</label><br>
+      <textarea id="description" name="description"><%= locals.item ? item.description : '' %></textarea>
+    </div>
+
+    <div>
+      <label for="price">Price ($):</label><br>
+      <input 
+        type="number" 
+        id="price" 
+        name="price" 
+        step="0.01" 
+        min="0" 
+        value="<%= locals.item ? item.price : '' %>" 
+        required
+      >
+    </div>
+
+    <div>
+      <label for="number_in_stock">Number in Stock:</label><br>
+      <input 
+        type="number" 
+        id="number_in_stock" 
+        name="number_in_stock" 
+        min="0" 
+        value="<%= locals.item ? item.number_in_stock : '' %>" 
+        required
+      >
+    </div>
+
+    <div>
+      <label for="category_id">Category:</label><br>
+      <select id="category_id" name="category_id" required>
+        <% categories.forEach(category => { %>
+          <option 
+            value="<%= category.id %>" 
+            <%= locals.item && item.category_id == category.id ? 'selected' : '' %>
+          >
+            <%= category.name %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <br>
+    <button type="submit">Save Item</button>
+  </form>
+</body>
+</html>
