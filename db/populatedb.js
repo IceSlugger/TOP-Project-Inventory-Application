@@ -1,6 +1,6 @@
 #! /usr/bin/env node
 
-require("dotenv").config(); // Loads variables from your .env file
+require("dotenv").config();
 const { Client } = require("pg");
 
 const SQL = `
@@ -30,21 +30,33 @@ INSERT INTO items (name, description, price, number_in_stock, category_id) VALUE
 
 async function main() {
   console.log("Seeding database...");
-  
-  // Connect using individual env variables OR fall back to DATABASE_URL string
-  const client = new Client({
-    host: process.env.DB_HOST || "localhost",
-    user: process.env.DB_USER || "postgres",
-    database: process.env.DB_NAME || "inventory_store",
-    password: String(process.env.DB_PASSWORD || ""), 
-    port: process.env.DB_PORT || 5432,
-    connectionString: process.env.DATABASE_URL,
-  });
 
-  await client.connect();
-  await client.query(SQL);
-  await client.end();
-  console.log("Done!");
+  const dbUrl = process.env.DATABASE_URL;
+
+  const clientConfig = dbUrl
+    ? {
+        connectionString: dbUrl,
+        ssl: { rejectUnauthorized: false },
+      }
+    : {
+        host: process.env.DB_HOST,
+        user: process.env.DB_USER,
+        database: process.env.DB_NAME,
+        password: process.env.DB_PASSWORD,
+        port: process.env.DB_PORT,
+      };
+
+  const client = new Client(clientConfig);
+
+  try {
+    await client.connect();
+    await client.query(SQL);
+    console.log("Done!");
+  } catch (err) {
+    console.error("Error seeding database:", err);
+  } finally {
+    await client.end();
+  }
 }
 
 main();
